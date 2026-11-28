@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Major at NCCU · 英語簡報競賽 互評計分</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#FEBD59;--stripe:#F5D075;--panel:#fff;--ink:#14100A;--sub:#4A4030;--line:#14100A;--accent:#1B7A9C;--org:#EB6B0A;--hi:#FFE600;--err:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:repeating-linear-gradient(90deg,var(--bg) 0 34px,var(--stripe) 34px 60px);background-attachment:fixed}
+main{max-width:640px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:1.5rem;font-weight:900;margin:0 0 4px;line-height:1.3}
+h2{font-size:1.9rem;font-weight:900;margin:8px 0 4px;line-height:1.25}
+p{margin:.3em 0}
+.en{display:block;font-size:.86em;font-weight:400;color:var(--sub)}
+h1 .en,h2 .en{font-size:.6em;font-weight:500}
+button .en{color:inherit;opacity:.85;font-size:.78em}
+.sub{color:var(--sub);font-size:.92rem}
+.banner{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink)}
+.ttl{display:inline-block;margin:18px 0 6px;padding:8px 16px;background:var(--ink);color:#fff;border-radius:6px;font-weight:900;line-height:1.35;transform:rotate(-1deg)}
+.ttl .en{color:#FFE9B0}
+.ttl.sm{margin-top:4px}
+.panel{background:var(--panel);border:3px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);padding:22px;margin-top:18px}
+.bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:14px 0 0}
+.bar i{height:10px;background:#fff;border:2px solid var(--ink);border-radius:5px}
+.bar i.d{background:var(--accent)}.bar i.c{background:var(--org)}
+label.f{display:block;font-weight:700;margin-top:16px}
+input[type=text],input[type=email],input[type=password],select{width:100%;margin-top:6px;padding:12px;font:inherit;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.crit b{display:block;margin-bottom:8px;line-height:1.35}
+.crit b small{font-weight:500;color:var(--sub)}
+.stars{position:relative;display:flex;flex-direction:row-reverse;justify-content:space-between;gap:4px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{flex:1;display:flex;justify-content:center;padding:4px 0;cursor:pointer}
+.stars svg{width:100%;max-width:56px;height:auto;fill:#fff;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(2px 2px 0 var(--ink));transition:transform .08s}
+.stars input:checked~label svg{fill:#FFC400}
+.stars input:focus-visible+label svg{outline:3px solid var(--org);outline-offset:2px;border-radius:6px}
+.stars label:active svg{transform:scale(.92)}
+@media(hover:hover){.stars label:hover svg,.stars label:hover~input+label svg{fill:#FFE27A}.stars input:checked~label svg{fill:#FFC400}}
+@media(prefers-reduced-motion:reduce){.stars svg{transition:none}}
+.scale{display:flex;justify-content:space-between;color:var(--sub);font-size:.8rem;margin-top:6px}
+.live{margin-top:24px;padding-top:16px;border-top:2px dashed var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.live strong{font-size:2.2rem;font-weight:900;color:var(--accent)}
+.nav{display:flex;gap:12px;margin-top:20px}
+button.b{flex:1;padding:12px;font:inherit;font-weight:900;border:2px solid var(--ink);border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;line-height:1.3;box-shadow:3px 3px 0 var(--ink)}
+button.b:active:not(:disabled){transform:translate(3px,3px);box-shadow:none}
+button.b.g{background:#fff;color:var(--ink)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+.err{color:var(--err);font-size:.9rem;margin-top:10px;min-height:1.4em}
+.err .en{color:var(--err)}
+.note{margin-top:14px;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--hi);font-size:.92rem;font-weight:500}
+.note .en{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:8px 6px;border-bottom:1px solid #CFC7B8;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.wrap{overflow-x:auto}
+.foot{margin-top:28px;text-align:center;font-size:.8rem}
+.foot a{color:var(--ink)}
+.logo{margin:28px auto 0;width:max-content;max-width:100%;background:#fff;border:3px solid var(--ink);border-radius:10px;padding:8px 14px}
+.logo img{display:block;height:64px;width:auto}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;border:1.5px solid var(--ink);background:#D8EEF4;font-size:.85rem;margin:2px 4px 2px 0}
+.tag.w{background:#FFD9D4}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+/* ===== 設定區 CONFIG（姓名、權重需與 Code.gs 一致）===== */
+const CONFIG = {
+  title: {zh:'第一屆英語簡報競賽 互評計分', en:'First English Presentation Competition · Peer Scoring'},
+  participants: Array.from({length:15},(_,i)=>'參賽者'+String(i+1).padStart(2,'0')), // 改成 15 位真實姓名
+  criteria: ['Content and Disciplinary Insight','Clarity','English Comprehensibility','Delivery and Timing'],
+  weights:  [0.3, 0.3, 0.2, 0.2],   // 加權比例，總和必須是 1
+  endpoint: 'https://script.google.com/macros/s/AKfycby4nIh7n5Yjtsj0Um_zlpL0SagWKUazwqvtLrjmTo5ppuhCdIJqaaODxTTu1V1L80wK/exec'                      // 貼上 Apps Script 部署後的網址（結尾是 /exec）
+};
+/* ======================================================= */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B = (zh,en) => `${zh}<span class="en">${en}</span>`;   // 上下雙語
+const L = (zh,en) => `${zh} / ${en}`;                         // 單行雙語
+const r2 = n => Math.round(n*100)/100;
+const score = a => a.reduce((s,v,k)=>s+v*CONFIG.weights[k],0)*20;   // 加權平均 × 20，滿分 100
+const pct = k => Math.round(CONFIG.weights[k]*100)+'%';
+const KEY = 'pres-score-v2';
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+
+let S = {step:0, info:{name:'',email:''}, scores:{}, done:false};
+try{ const r = JSON.parse(localStorage.getItem(KEY)); if(r) S = r; }catch(e){}
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const others = () => CONFIG.participants.filter(p => p !== S.info.name);
+const complete = p => (S.scores[p]||[]).filter(Boolean).length === CONFIG.criteria.length;
+const head = full => (full?'<img class="banner" src="banner.jpg" alt="My Major at NCCU">':'')+`<div class="ttl${full?'':' sm'}">${B(CONFIG.title.zh, CONFIG.title.en)}</div>`;
+const FOOT = '<div class="logo"><img src="logo.png" alt="NCCU EMI"></div>';
+
+function bar(cur){
+  return '<div class="bar" aria-hidden="true">'+others().map((p,i)=>`<i class="${complete(p)?'d':''} ${i===cur?'c':''}"></i>`).join('')+'</div>';
+}
+
+function render(){
+  if(location.hash === '#admin') return renderAdmin();
+  renderMain(); $('#app').insertAdjacentHTML('beforeend', FOOT);
+}
+function renderMain(){
+  const o = others();
+  if(S.done) return renderDone();
+  if(S.step > 0 && !S.info.name) S.step = 0;
+  if(S.step === 0) return renderInfo();
+  if(S.step <= o.length) return renderScore(S.step-1);
+  return renderReview();
+}
+
+async function checkSubmitted(name){
+  if(!CONFIG.endpoint) return false;
+  try{
+    const r = await fetch(CONFIG.endpoint+'?action=check&name='+encodeURIComponent(name));
+    const d = await r.json(); return d.submitted === true;
+  }catch(e){ return false; }   // 查不到時先放行，送出時後端仍會擋重複
+}
+
+function renderInfo(){
+  $('#app').innerHTML = `
+    ${head(true)}
+    <p style="margin-top:8px">${B(`你會替其他 ${CONFIG.participants.length-1} 位參賽者評分，共 ${CONFIG.criteria.length} 個項目，每項 1 到 5 顆星。`,
+      `You will score the other ${CONFIG.participants.length-1} contestants on ${CONFIG.criteria.length} criteria, 1 to 5 stars each.`)}</p>
+    <div class="note">${B('送出後無法修改，請確認後再送出。','Submissions are final and cannot be changed.')}</div>
+    <div class="panel">
+      <label class="f" style="margin-top:0">${B('你是哪一位參賽者','Which contestant are you?')}
+        <select id="name"><option value="">${L('請選擇','Please select')}</option>${CONFIG.participants.map(p=>`<option ${p===S.info.name?'selected':''}>${esc(p)}</option>`).join('')}</select>
+      </label>
+      <label class="f">Email
+        <input type="email" id="email" value="${esc(S.info.email)}" placeholder="name@example.com" autocomplete="email">
+      </label>
+      <div class="err" id="err" role="alert"></div>
+      <div class="nav"><button class="b" id="start">${B('開始評分','Start scoring')}</button></div>
+    </div>
+    <p class="foot"><a href="#admin">${L('主辦方入口','Organizer')}</a></p>`;
+  $('#start').onclick = async () => {
+    const name = $('#name').value, email = $('#email').value.trim(), err = $('#err');
+    if(!name) return err.innerHTML = B('請選擇你的姓名。','Please select your name.');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err.innerHTML = B('請輸入有效的 Email。','Please enter a valid email.');
+    const btn = $('#start'); btn.disabled = true; err.textContent = '';
+    if(await checkSubmitted(name)){
+      btn.disabled = false;
+      return err.innerHTML = B('這個姓名已經送出過評分，無法再次填寫。如有問題請聯絡主辦方。','This name has already submitted. Please contact the organizer if there is a problem.');
+    }
+    if(S.info.name && S.info.name !== name) S.scores = {};
+    S.info = {name, email}; S.step = 1; save(); render();
+  };
+}
+
+function renderScore(i){
+  const o = others(), p = o[i];
+  const cur = S.scores[p] || (S.scores[p] = new Array(CONFIG.criteria.length).fill(0));
+  $('#app').innerHTML = `
+    ${head()}
+    <p class="sub">${esc(S.info.name)}　${L(`第 ${i+1} 位，共 ${o.length} 位`,`Contestant ${i+1} of ${o.length}`)}</p>
+    ${bar(i)}
+    <div class="panel">
+      <p class="sub">${L('正在評分','Now scoring')}</p>
+      <h2>${esc(p)}</h2>
+      ${CONFIG.criteria.map((c,k)=>`
+        <fieldset class="crit" style="border:0;padding:0;margin:22px 0 0">
+          <legend><b>${esc(c)} <small>(${pct(k)})</small></b></legend>
+          <div class="stars" role="radiogroup" aria-label="${esc(c)}">${[5,4,3,2,1].map(v=>`<input type="radio" id="s${k}-${v}" name="c${k}" value="${v}" aria-label="${v}" ${cur[k]===v?'checked':''}><label for="s${k}-${v}">${STAR}</label>`).join('')}</div>
+          <div class="scale"><span>1 ★ ${L('待加強','Needs work')}</span><span>5 ★ ${L('優秀','Excellent')}</span></div>
+        </fieldset>`).join('')}
+      <div class="live"><span class="sub">${B('此人本次得分（加權平均 × 20）','Score for this contestant (weighted average × 20)')}</span><strong id="live">-</strong></div>
+      <div class="nav">
+        <button class="b g" id="prev">${B('上一位','Previous')}</button>
+        <button class="b" id="next">${i===o.length-1?B('檢查成績','Review'):B('下一位','Next')}</button>
+      </div>
+    </div>`;
+  const upd = () => {
+    const ok = complete(p);
+    $('#live').textContent = ok ? r2(score(cur)) : '-';
+    $('#next').disabled = !ok;
+  };
+  document.querySelectorAll('.stars input').forEach(inp => inp.onchange = () => {
+    cur[+inp.name.slice(1)] = +inp.value; save(); upd();
+  });
+  $('#prev').onclick = () => { S.step--; save(); render(); window.scrollTo(0,0); };
+  $('#next').onclick = () => { S.step++; save(); render(); window.scrollTo(0,0); };
+  upd();
+}
+
+function renderReview(){
+  const o = others();
+  $('#app').innerHTML = `
+    <h1>${B('確認並送出','Review and submit')}</h1>
+    <p class="sub">${esc(S.info.name)}（${esc(S.info.email)}）</p>
+    <div class="panel">
+      <div class="wrap"><table>
+        <tr><th>${B('參賽者','Contestant')}</th>${CONFIG.criteria.map((c,k)=>`<th class="n">${esc(c)}<span class="en">${pct(k)}</span></th>`).join('')}<th class="n">${B('得分','Score')}</th></tr>
+        ${o.map(p=>{const a=S.scores[p];return `<tr><td>${esc(p)}</td>${a.map(v=>`<td class="n">${v} ★</td>`).join('')}<td class="n"><b>${r2(score(a))}</b></td></tr>`}).join('')}
+      </table></div>
+      <div class="note">${B('送出後無法修改，請再次確認。','Submissions are final and cannot be changed. Please check carefully.')}</div>
+      <div class="err" id="err" role="alert"></div>
+      <div class="nav"><button class="b g" id="back">${B('回去修改','Back')}</button><button class="b" id="send">${B('送出評分','Submit')}</button></div>
+    </div>`;
+  $('#back').onclick = () => { S.step = 1; save(); render(); };
+  $('#send').onclick = async () => {
+    const btn = $('#send'), err = $('#err');
+    if(!CONFIG.endpoint){ err.innerHTML = B('尚未設定 endpoint，請聯絡主辦方。','Endpoint is not set. Please contact the organizer.'); return; }
+    if(!confirm('送出後無法修改，確定要送出嗎？\nSubmissions are final. Submit now?')) return;
+    btn.disabled = true; btn.innerHTML = L('送出中…','Submitting…'); err.textContent = '';
+    try{
+      const res = await fetch(CONFIG.endpoint, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload())});
+      const d = await res.json();
+      if(!d.ok){ const e = new Error(d.error || 'Rejected'); e.code = d.code; throw e; }
+      S.done = true; save(); render(); window.scrollTo(0,0);
+    }catch(e){
+      err.innerHTML = e.code === 'ALREADY'
+        ? B('這個姓名已經送出過評分，無法再次送出。如果你沒看到完成畫面，請聯絡主辦方。','This name has already submitted. If you did not see the confirmation, please contact the organizer.')
+        : B('送出失敗：'+esc(e.message)+'。請檢查網路後再試一次，或<a href="#" id="bk">下載備份檔</a>交給主辦方。',
+            'Submission failed: '+esc(e.message)+'. Check your connection and try again, or <a href="#" id="bk">download a backup file</a> for the organizer.');
+      const bk = $('#bk'); if(bk) bk.onclick = ev => { ev.preventDefault(); download(); };
+      btn.disabled = false; btn.innerHTML = B('重新送出','Try again');
+    }
+  };
+}
+
+function payload(){
+  const ratings = {}; others().forEach(p => ratings[p] = S.scores[p]);
+  return {version:2, submittedAt:new Date().toISOString(), rater:S.info, criteria:CONFIG.criteria, ratings};
+}
+function download(){
+  const blob = new Blob([JSON.stringify(payload(),null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `backup_${S.info.name}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function renderDone(){
+  $('#app').innerHTML = `
+    <h1>${B('已完成評分','Scoring complete')}</h1>
+    <div class="panel">
+      <p>${B(`謝謝你，${esc(S.info.name)}。你的評分已經送出，無法再修改。`,`Thank you, ${esc(S.info.name)}. Your scores have been submitted and cannot be changed.`)}</p>
+    </div>
+    <p class="foot"><a href="#admin">${L('主辦方入口','Organizer')}</a></p>`;
+}
+
+/* ===== 主辦方統計 Organizer ===== */
+let ROWS = null;   // [{time, rater, email, ratee, scores:[..]}]
+let KEYTEXT = '';
+function compute(){
+  const rows = CONFIG.participants.map(n => ({name:n, list:[], crit:CONFIG.criteria.map(()=>[])}));
+  ROWS.forEach(s => {
+    const r = rows.find(x => x.name === s.ratee); if(!r) return;
+    r.list.push(score(s.scores)); s.scores.forEach((v,k)=>r.crit[k].push(v));
+  });
+  const avg = a => a.reduce((x,y)=>x+y,0)/a.length;
+  return rows.map(r => ({name:r.name, n:r.list.length,
+    total:r.list.reduce((x,y)=>x+y,0),
+    avg:r.list.length?avg(r.list):0,
+    crit:r.crit.map(c=>c.length?avg(c):0)}))
+    .sort((a,b)=>b.avg-a.avg).map((r,i)=>({...r,rank:i+1}));
+}
+
+async function load(){
+  const err = $('#err'), btn = $('#load');
+  KEYTEXT = $('#key').value;
+  if(!CONFIG.endpoint){ err.textContent = 'endpoint not set'; return; }
+  btn.disabled = true; btn.innerHTML = L('載入中…','Loading…'); err.textContent = '';
+  try{
+    const res = await fetch(CONFIG.endpoint + '?key=' + encodeURIComponent(KEYTEXT));
+    const d = await res.json();
+    if(!d.ok) throw new Error(d.error || 'Failed');
+    ROWS = d.rows; renderAdmin();
+  }catch(e){
+    err.textContent = e.message;
+    btn.disabled = false; btn.innerHTML = L('載入成績','Load results');
+  }
+}
+
+function renderAdmin(){
+  if(!ROWS){
+    $('#app').innerHTML = `
+      <h1>${B('主辦方統計','Organizer results')}</h1>
+      <div class="panel">
+        <label class="f" style="margin-top:0">${L('管理密碼','Admin password')}
+          <input type="password" id="key" value="${esc(KEYTEXT)}" autocomplete="current-password">
+        </label>
+        <div class="err" id="err" role="alert"></div>
+        <div class="nav"><button class="b" id="load">${L('載入成績','Load results')}</button></div>
+      </div>
+      <p class="foot"><a href="#" id="home">${L('回到評分頁','Back to scoring')}</a></p>`;
+    $('#load').onclick = load;
+    $('#key').onkeydown = e => { if(e.key === 'Enter') load(); };
+    $('#home').onclick = () => { location.hash = ''; };
+    return;
+  }
+  const res = compute();
+  const raters = new Set(ROWS.map(r=>r.rater));
+  const missing = CONFIG.participants.filter(p=>!raters.has(p));
+  $('#app').innerHTML = `
+    <h1>${B('主辦方統計','Organizer results')}</h1>
+    <div class="panel">
+      <p>${L(`已收到 ${raters.size} / ${CONFIG.participants.length} 位評審的評分`,`Received from ${raters.size} / ${CONFIG.participants.length} raters`)}</p>
+      <p>${missing.length?L('尚未送出','Not yet submitted')+'：'+missing.map(m=>`<span class="tag w">${esc(m)}</span>`).join(''):`<span class="tag">${L('全部收齊','All received')}</span>`}</p>
+      <div class="wrap"><table style="margin-top:12px">
+        <tr><th class="n">${B('名次','Rank')}</th><th>${B('參賽者','Contestant')}</th><th class="n">${B('人數','Raters')}</th><th class="n">${B('總分','Total')}</th><th class="n">${B('平均分數','Average')}</th></tr>
+        ${res.map(r=>`<tr><td class="n">${r.rank}</td><td>${esc(r.name)}</td><td class="n">${r.n}</td><td class="n">${r2(r.total)}</td><td class="n"><b>${r2(r.avg)}</b></td></tr>`).join('')}
+      </table></div>
+      <div class="nav"><button class="b g" id="reload">${B('重新整理','Refresh')}</button><button class="b" id="xl">${B('匯出 Excel','Export Excel')}</button></div>
+    </div>
+    <p class="foot"><a href="#" id="home">${L('回到評分頁','Back to scoring')}</a></p>`;
+  $('#reload').onclick = () => { ROWS = null; renderAdmin(); $('#load').click(); };
+  $('#xl').onclick = exportXlsx;
+  $('#home').onclick = () => { location.hash = ''; };
+}
+
+function exportXlsx(){
+  const res = compute();
+  const sum = [['名次 Rank','參賽者 Contestant','評分人數 Raters','總分 Total','平均分數 Average',...CONFIG.criteria.map(c=>c+' avg (1-5)')],
+    ...res.map(r=>[r.rank,r.name,r.n,r2(r.total),r2(r.avg),...r.crit.map(r2)])];
+  const det = [['評分者 Rater','Email','被評分者 Contestant',...CONFIG.criteria,'加權得分 Weighted score (×20)','送出時間 Submitted'],
+    ...ROWS.map(s=>[s.rater,s.email,s.ratee,...s.scores,r2(score(s.scores)),s.time])];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sum), '總表 Summary');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(det), '明細 Details');
+  XLSX.writeFile(wb, 'contest_results.xlsx');
+}
+
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
